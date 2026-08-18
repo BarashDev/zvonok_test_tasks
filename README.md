@@ -10,6 +10,7 @@
 ├── README.md
 ├── pyproject.toml
 ├── task_1_solution.sql
+├── task_2_input.txt
 ├── task_2_solution.py
 └── test_task_2_solution.py
 ```
@@ -29,10 +30,14 @@
 
 Программа группирует записи о рабочих часах по имени сотрудника, сохраняет отдельные значения и вычисляет сумму часов. Имя может содержать пробелы и цифры, поэтому строка разделяется справа только один раз с помощью `rsplit(maxsplit=1)`.
 
+Количество часов может быть целым или дробным, положительным или отрицательным. Отрицательные значения позволяют корректировать ранее внесённые часы. Поддерживается обычная десятичная запись с точкой и необязательным знаком, например `8`, `-1.5`, `+.5`. Экспоненциальная запись, `NaN`, бесконечности, подчёркивания и запятая в качестве десятичного разделителя не поддерживаются.
+
+Для точных вычислений используется `Decimal`, поэтому, например, сумма `0.1` и `0.2` выводится как `0.3`.
+
 Решение находится в файле `task_2_solution.py`. Для разных источников данных предусмотрены две отдельные функции:
 
-- `employee_stats_from_records()` — принимает коллекцию строк;
-- `employee_stats_from_file()` — читает строки из UTF-8-файла.
+- `build_stats_report_from_records()` — принимает коллекцию строк;
+- `build_stats_report_from_file()` — читает строки из UTF-8-файла.
 
 Пример входных данных:
 
@@ -60,10 +65,16 @@ X Æ A-12: 45; sum: 45
 
 Требуется Python 3.9 или новее.
 
+Базовый сценарий читает данные из файла `task_2_input.txt`, добавленного в проект:
+
+```bash
+python task_2_solution.py
+```
+
 Передача готовой коллекции записей:
 
 ```python
-from task_2_solution import employee_stats_from_records
+from task_2_solution import build_stats_report_from_records
 
 records = [
     "Андрей 9",
@@ -71,16 +82,16 @@ records = [
     "Андрей 6",
 ]
 
-result = employee_stats_from_records(records)
+result = build_stats_report_from_records(records)
 print(*result, sep="\n")
 ```
 
 Чтение записей из файла:
 
 ```python
-from task_2_solution import employee_stats_from_file
+from task_2_solution import build_stats_report_from_file
 
-result = employee_stats_from_file("input.txt")
+result = build_stats_report_from_file("input.txt")
 print(*result, sep="\n")
 ```
 
